@@ -1,1 +1,51 @@
 
+
+experiment:
+  name: optimized_graphsage
+  dataset: UPFD_Politifact
+  task: binary_graph_classification
+  evaluation_split: validation
+
+data:
+  total_graphs: 314
+  train_graphs: 62
+  validation_graphs: 31
+  test_graphs: 221
+  node_feature_dimension: 310
+
+model:
+  architecture: GraphSAGE
+  convolution_layers: 2
+  hidden_dimension: 64
+  batch_normalization: true
+  activation: ReLU
+  dropout: 0.35
+  pooling:
+    - global_mean
+    - global_max
+  classifier: MLP
+
+training:
+  optimizer: AdamW
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  maximum_epochs: 100
+  patience: 15
+  batch_size: 16
+  gradient_clipping: 2.0
+  loss: weighted_binary_cross_entropy
+
+reproducibility:
+  seeds:
+    - 7
+    - 21
+    - 42
+    - 123
+    - 2025
+  checkpoint_selection: validation_loss
+  threshold_selection: validation_f1
+
+reporting:
+  report_validation_metrics: true
+  report_test_metrics: false
+  test_set_independent: false
