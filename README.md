@@ -8,8 +8,7 @@ A Reproducibility and Stability Study on the UPFD Politifact Dataset
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License"/>
 </p><p align="center">
   <strong>Experimental Evaluation · Multi-Seed Stability · Reproducibility · Scientific Transparency</strong>
-</p>---
-
+</p>
 Table of Contents
 
 - "Abstract" (#abstract)
@@ -222,23 +221,6 @@ Additional limitations include:
 - The need for further independent validation.
 
 These limitations are explicitly acknowledged to maintain scientific transparency.
-
-Repository Structure
-
-
-spatial-gnn-fake-news-detection/
-│
-├── src/                    # Model and implementation
-├── configs/                # Experimental configurations
-├── docs/                   # Research documentation
-├── results/                # Experimental results
-│
-├── requirements.txt        # Python dependencies
-├── CITATION.cff            # Citation metadata
-├── LICENSE                 # MIT License
-└── README.md               # Project documentation
-
-
 
 
 Refer to the actual repository contents for the currently available implementation and experiment files.
