@@ -1,36 +1,70 @@
 
 # Spatial Graph Neural Networks for Fake News Detection
 
-A research-oriented implementation and experimental study of Spatial Graph Neural Networks for fake news detection using the UPFD Politifact dataset.
+**A research-oriented study of spatial graph neural networks for fake news detection using the UPFD Politifact dataset.**
 
-The project investigates graph-level classification using propagation graph representations, with experiments involving Graph Convolutional Networks (GCN) and GraphSAGE architectures.
+This repository investigates graph-level fake news classification using spatial Graph Neural Network architectures, with experiments involving Graph Convolutional Networks (GCN) and GraphSAGE.
 
-The repository focuses on model implementation, experimental reproducibility, validation analysis, and transparent reporting of evaluation limitations.
+The project focuses on model development, experimental evaluation, validation analysis, reproducibility, and transparent reporting of research limitations.
 
 ---
 
-## 1. Project Overview
+## Table of Contents
 
-Fake news detection is an important research problem due to the rapid spread of misleading information across online social networks.
+- [Overview](#overview)
+- [Research Objectives](#research-objectives)
+- [Dataset](#dataset)
+- [Experimental Data Splits](#experimental-data-splits)
+- [Model Architectures](#model-architectures)
+- [Experimental Configuration](#experimental-configuration)
+- [Experimental Results](#experimental-results)
+- [Evaluation Metrics](#evaluation-metrics)
+- [Repository Structure](#repository-structure)
+- [Installation](#installation)
+- [Running the Project](#running-the-project)
+- [Reproducibility](#reproducibility)
+- [Limitations](#limitations)
+- [Future Work](#future-work)
+- [Dataset Reference](#dataset-reference)
+- [Citation](#citation)
+- [License](#license)
+- [Author](#author)
 
-Traditional machine learning approaches often focus on textual or user-level features. Graph Neural Networks provide another approach by learning from relationships and propagation structures between users and news-related entities.
+---
 
-This project explores spatial graph neural network architectures for fake news classification.
+## Overview
 
-### Main Objectives
+Fake news detection is an important research problem due to the rapid dissemination of misleading information through online social networks.
+
+Traditional machine learning approaches frequently focus on textual content or user-level characteristics. Graph Neural Networks provide an alternative approach by learning representations from graph structures and relationships between entities.
+
+This project explores spatial graph neural network architectures for fake news detection using propagation graph representations.
+
+Two experimental directions are documented:
+
+1. Spatial Graph Convolutional Network (GCN).
+2. Optimized GraphSAGE architecture.
+
+The experiments investigate graph-level classification performance using the UPFD Politifact dataset.
+
+## Research Objectives
+
+The main objectives are:
 
 - Investigate spatial graph neural networks for fake news detection.
 - Implement graph-level classification architectures.
-- Compare GCN and GraphSAGE experimental configurations.
-- Study the influence of random seeds on model performance.
+- Study GCN and GraphSAGE experimental configurations.
+- Analyze the influence of random initialization on model performance.
 - Evaluate classification performance using multiple metrics.
-- Document experimental limitations and reproducibility considerations.
+- Examine validation performance and threshold selection.
+- Document experimental procedures and limitations.
+- Support transparent and reproducible research.
 
 ---
 
-## 2. Dataset
+## Dataset
 
-The experiments use the UPFD Politifact dataset.
+The experiments use the **UPFD Politifact dataset**.
 
 ### Dataset Statistics
 
@@ -41,12 +75,14 @@ The experiments use the UPFD Politifact dataset.
 | Fake news graphs | 157 |
 | Real news graphs | 157 |
 | Node feature dimension | 310 |
-| Classification task | Binary |
-| Graph representation | Propagation graphs |
+| Classification task | Binary graph classification |
+| Graph representation | News propagation graphs |
 
-### Dataset Splits
+The dataset contains graph representations associated with fake and real news stories.
 
-The experimental split documented in this repository is:
+### Experimental Data Splits
+
+The documented experimental split is:
 
 | Split | Number of Graphs |
 |---|---:|
@@ -55,23 +91,19 @@ The experimental split documented in this repository is:
 | Test | 221 |
 | Total | 314 |
 
-The original split is retained for transparency and historical comparison.
-
-**Important evaluation limitation:**
+**Important evaluation note:**
 
 The test set was inspected during multiple exploratory development stages. Therefore, it cannot be considered an untouched independent holdout set.
 
-The reported test metrics from the original GCN experiments should consequently be interpreted as exploratory results rather than an unbiased estimate of generalization performance.
+The original test results are retained for transparency and historical comparison. They should not be interpreted as an unbiased final estimate of generalization performance.
 
 ---
 
-## 3. Model Architectures
+## Model Architectures
 
-Two experimental directions are documented in this repository.
+### 1. Spatial Graph Convolutional Network (GCN)
 
-### 3.1 Spatial Graph Convolutional Network (GCN)
-
-The original GCN experiment uses spatial graph convolution layers to learn node representations from graph structure and node features.
+The original GCN experiment investigates spatial graph convolution for learning node representations from graph structure and node features.
 
 The learned node representations are aggregated into graph-level representations for binary classification.
 
@@ -83,9 +115,9 @@ The documented architecture includes:
 - Dropout regularization.
 - Global mean pooling.
 - Global max pooling.
-- A graph-level classification head.
+- Graph-level classification head.
 
-### 3.2 Optimized GraphSAGE
+### 2. Optimized GraphSAGE
 
 A second experimental configuration investigates GraphSAGE for graph-level fake news classification.
 
@@ -98,27 +130,29 @@ The architecture includes:
 - Dropout of 0.35.
 - Global mean pooling.
 - Global max pooling.
-- A multilayer perceptron classification head.
+- Multilayer perceptron classification head.
 
-GraphSAGE experiments were conducted using five random seeds to examine validation performance variability.
+GraphSAGE experiments were conducted using five random seeds to investigate validation performance variability.
 
 ---
 
-## 4. Experimental Configuration
+## Experimental Configuration
 
 ### GraphSAGE Training Configuration
 
 | Parameter | Value |
 |---|---:|
+| Architecture | GraphSAGE |
+| Convolution layers | 2 |
+| Hidden dimension | 64 |
 | Optimizer | AdamW |
 | Learning rate | 0.0005 |
 | Weight decay | 0.0001 |
 | Maximum epochs | 100 |
 | Early stopping patience | 15 |
 | Batch size | 16 |
-| Gradient clipping | 2.0 |
-| Hidden dimension | 64 |
 | Dropout | 0.35 |
+| Gradient clipping | 2.0 |
 | Loss function | Class-weighted binary cross-entropy |
 
 ### Random Seeds
@@ -144,11 +178,11 @@ The test set was not used for selecting the best GraphSAGE validation checkpoint
 
 ---
 
-## 5. Experimental Results
+## Experimental Results
 
-Results are presented separately for each experimental configuration to avoid mixing different architectures and evaluation protocols.
+Results are reported separately for each experimental configuration.
 
-### 5.1 Original GCN Test Results
+### 1. Original GCN Experiment
 
 The original GCN experiment reported the following five-run test results:
 
@@ -163,19 +197,19 @@ The original GCN experiment reported the following five-run test results:
 
 The all-positive baseline achieved an F1-score of 67.67%.
 
-These results are retained as historical experimental results.
+These results are retained as historical exploratory results.
 
-**Interpretation:** The original GCN configuration showed high recall but relatively limited precision and substantial variability across runs.
+The original experiment showed relatively high recall but lower precision and considerable variability across runs.
 
-Because the test set was inspected during exploratory development, these results should not be interpreted as an unbiased final generalization estimate.
+Because the test set was inspected during exploratory development, these results should not be interpreted as an unbiased independent evaluation.
 
-### 5.2 Optimized GraphSAGE Validation Results
+### 2. Optimized GraphSAGE Validation Results
 
 The optimized GraphSAGE configuration was evaluated on the validation set.
 
-The best validation run was obtained with random seed 2025.
+The best validation run was obtained using random seed 2025.
 
-| Metric | Result |
+| Metric | Validation Result |
 |---|---:|
 | Accuracy | 93.55% |
 | Precision | 90.00% |
@@ -188,10 +222,10 @@ The best validation run was obtained with random seed 2025.
 
 ### Validation Confusion Matrix
 
-| | Predicted Real | Predicted Fake |
+| | Predicted Real (0) | Predicted Fake (1) |
 |---|---:|---:|
-| Actual Real | 11 | 2 |
-| Actual Fake | 0 | 18 |
+| Actual Real (0) | 11 | 2 |
+| Actual Fake (1) | 0 | 18 |
 
 ### Multi-Seed Validation Results
 
@@ -203,19 +237,23 @@ The best validation run was obtained with random seed 2025.
 | 123 | 90.32% | 91.89% | 91.45% | 0.30 |
 | 2025 | 93.55% | 94.74% | 93.16% | 0.63 |
 
-**Important:** These GraphSAGE results are validation results, not independent test results.
+**Interpretation:**
 
-The validation set contains only 31 graphs. Therefore, the reported metrics are sensitive to individual predictions and should be interpreted cautiously.
+The GraphSAGE experiment achieved promising validation results across the five random seeds.
 
-The best validation run is reported as a model-selection result. It does not establish equivalent performance on unseen data.
+However, the validation set contains only 31 graphs. The metrics are therefore sensitive to individual predictions.
+
+The best seed and classification threshold were selected using the validation set. Consequently, the best validation result should be interpreted as a model-selection result rather than an independent estimate of generalization.
+
+These GraphSAGE metrics are validation results, not test results.
 
 ---
 
-## 6. Evaluation Metrics
+## Evaluation Metrics
 
-The experiments use multiple metrics to provide a broader assessment of classification performance.
+The experiments consider multiple evaluation metrics:
 
-| Metric | Purpose |
+| Metric | Description |
 |---|---|
 | Accuracy | Overall proportion of correct predictions |
 | Precision | Proportion of positive predictions that are correct |
@@ -226,11 +264,13 @@ The experiments use multiple metrics to provide a broader assessment of classifi
 | Balanced Accuracy | Average recall across both classes |
 | Confusion Matrix | Detailed classification error analysis |
 
-Using multiple metrics is important because accuracy alone may not adequately describe model behavior.
+Using multiple metrics provides a more complete view of model behavior than accuracy alone.
 
 ---
 
-## 7. Repository Structure
+## Repository Structure
+
+The repository is organized around source code, experiment configurations, results, and research documentation.
 
 ```text
 spatial-gnn-fake-news-detection/
@@ -244,10 +284,10 @@ spatial-gnn-fake-news-detection/
 │
 ├── results/
 │   ├── graphsage_validation_metrics.json
-│   └── ...
+│   └── [existing experiment results]
 │
 ├── src/
-│   └── ...
+│   └── [source code]
 │
 ├── .gitignore
 ├── CITATION.cff
@@ -256,17 +296,17 @@ spatial-gnn-fake-news-detection/
 └── requirements.txt
 ```
 
-The structure above describes the intended organization. Only files actually committed to the repository should be listed as available project files.
+Only files actually committed to the repository should be considered available.
 
 ---
 
-## 8. Installation
+## Installation
 
 ### Requirements
 
 The project uses Python and graph deep learning libraries.
 
-The main dependencies include:
+Main dependencies include:
 
 - Python
 - PyTorch
@@ -275,40 +315,52 @@ The main dependencies include:
 - Pandas
 - Scikit-learn
 - Matplotlib
+- NetworkX
 
-Install the dependencies using:
+Install the dependencies listed in the repository:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-PyTorch and PyTorch Geometric installations may depend on the available operating system, hardware, and CUDA version.
+PyTorch and PyTorch Geometric installation commands may depend on the operating system, Python version, hardware, and CUDA configuration.
 
-Refer to their official installation instructions when necessary.
+For compatible installation instructions, refer to the official documentation:
+
+- PyTorch: https://pytorch.org/
+- PyTorch Geometric: https://pytorch-geometric.readthedocs.io/
 
 ---
 
-## 9. Running the Experiments
+## Running the Project
 
-The exact execution commands depend on the scripts currently available in the `src/` directory.
-
-To inspect the repository:
+Clone the repository:
 
 ```bash
 git clone https://github.com/cheraga/spatial-gnn-fake-news-detection.git
+```
 
+Enter the project directory:
+
+```bash
 cd spatial-gnn-fake-news-detection
+```
 
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-Then execute the appropriate training and evaluation scripts available in the repository.
+Obtain the UPFD Politifact dataset from its original source and prepare the data according to the preprocessing procedure used in the experiments.
 
-The experiment configuration files and documentation describe the intended model and training settings.
+Execute the training and evaluation scripts available in the `src/` directory.
+
+The exact execution commands depend on the scripts committed to the repository.
 
 ---
 
-## 10. Reproducibility
+## Reproducibility
 
 Reproducibility is an important consideration in this project.
 
@@ -318,9 +370,9 @@ The GraphSAGE validation experiments use five random seeds:
 7, 21, 42, 123, 2025
 ```
 
-The validation set is used for model selection and threshold selection.
+The validation set is used for model selection and classification threshold selection.
 
-For reproducible experiments, the following information should be preserved:
+For future experiments, the following information should be preserved:
 
 - Dataset version and preprocessing procedure.
 - Original train, validation, and test indices.
@@ -333,51 +385,50 @@ For reproducible experiments, the following information should be preserved:
 - Evaluation metrics.
 - Software and library versions.
 
-Additional reproducibility details are documented in:
+Additional documentation should be maintained in:
 
-`docs/REPRODUCIBILITY.md`
+- `docs/REPRODUCIBILITY.md`
+- `docs/EXPERIMENTAL_NOTES.md`
 
 ---
 
-## 11. Limitations
+## Limitations
 
 Several limitations should be considered when interpreting the experimental results.
 
 ### Dataset Size
 
-The UPFD Politifact dataset contains 314 graphs.
-
-This relatively small dataset limits the statistical strength of conclusions.
+The UPFD Politifact dataset contains 314 graphs, limiting the statistical strength of conclusions.
 
 ### Validation Sample Size
 
-The validation set contains 31 graphs.
-
-A single prediction can noticeably affect accuracy, precision, recall, and F1-score.
+The validation set contains 31 graphs. A single prediction can noticeably affect the reported metrics.
 
 ### Test Set Usage
 
-The original test set was inspected during exploratory development.
-
-Consequently, it is not considered an untouched independent holdout set.
+The original test set was inspected during exploratory development. It is therefore not considered an untouched independent holdout set.
 
 ### Random Seed Variability
 
 Performance varies across random seeds, highlighting the importance of reporting multiple runs rather than relying on a single favorable result.
 
+### Model Selection
+
+Selecting the best seed and classification threshold using the same small validation set can lead to optimistic validation estimates.
+
 ### Generalization
 
-The validation results do not establish generalization to other datasets, platforms, or real-world fake news detection environments.
+The reported validation results do not establish generalization to other datasets, platforms, or real-world fake news detection environments.
 
 ### Future Independent Evaluation
 
-A stronger evaluation protocol should use a locked model configuration and an independent evaluation procedure.
+A stronger evaluation protocol should use a locked model configuration and a genuinely independent evaluation procedure.
 
 Where source or event identifiers are available, group-aware splitting should be considered to reduce the risk of related graphs appearing across different partitions.
 
 ---
 
-## 12. Future Work
+## Future Work
 
 Potential research directions include:
 
@@ -386,19 +437,19 @@ Potential research directions include:
 - Group-aware evaluation where appropriate identifiers are available.
 - Comparison with additional spatial and temporal GNN architectures.
 - Ablation studies for pooling strategies.
-- Analysis of model robustness.
-- Confidence intervals and statistical significance analysis.
+- Robustness analysis.
+- Confidence intervals and statistical analysis.
 - Evaluation on additional fake news datasets.
-- Investigation of explainability methods for graph-level predictions.
-- Analysis of computational efficiency and scalability.
+- Explainability methods for graph-level predictions.
+- Computational efficiency and scalability analysis.
 
 ---
 
-## 13. Dataset Reference
+## Dataset Reference
 
 The project uses the UPFD framework.
 
-Please refer to the original research:
+Please cite the original dataset research:
 
 Dou, Y., Shu, K., Xia, C., Yu, P. S., & Sun, L. (2021).
 
@@ -412,31 +463,33 @@ https://github.com/safe-graph/GNN-FakeNews
 
 ---
 
-## 14. Citation
+## Citation
 
-If you use this repository in your research, please cite the software repository and the original UPFD dataset paper.
+If you use this software in your research, please cite this repository.
 
-Software citation metadata is provided in:
+Citation metadata is provided in:
 
 `CITATION.cff`
 
-If a research paper associated with this implementation becomes publicly available, its citation information can be added here.
+The original UPFD dataset paper should also be cited when using the dataset.
+
+If an associated research paper becomes publicly available, its bibliographic information can be added to this section.
 
 ---
 
-## 15. License
+## License
 
-The source code is distributed under the license specified in the `LICENSE` file, if present.
+The source code is distributed under the license specified in the `LICENSE` file.
 
-Dataset access, redistribution, and third-party components remain subject to their respective licenses and terms.
+The dataset and third-party components remain subject to their respective licenses and terms.
 
 ---
 
-## 16. Author
+## Author
 
 **Rafik Cheraga**
 
-Master's Student in Networks and Telecommunications Engineering
+Master's Student in Networks and Telecommunications Engineering.
 
 Research interests:
 
@@ -453,16 +506,20 @@ https://github.com/cheraga
 
 ---
 
-## 17. Acknowledgments
+## Acknowledgments
 
 The author acknowledges the researchers behind the UPFD framework and the open-source graph learning ecosystem, including PyTorch and PyTorch Geometric.
 
-Their work provides the foundation for the experiments documented in this repository.
+Their research and software provide the foundation for the experiments documented in this repository.
 
 ---
 
-**Research Transparency Statement**
+## Research Transparency Statement
 
 This repository distinguishes between exploratory test results and validation-based model-selection results.
+
+The reported GraphSAGE metrics correspond to validation performance only.
+
+The original GCN test results are retained for transparency, with their evaluation limitations explicitly documented.
 
 No claim of state-of-the-art performance or independent test generalization is made based solely on the reported experiments.
