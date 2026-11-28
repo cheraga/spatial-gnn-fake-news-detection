@@ -463,25 +463,66 @@ https://github.com/safe-graph/GNN-FakeNews
 
 ---
 
-## Citation
+## Citation 
 
-If you use this software in your research, please cite this repository.
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository."
+title: "Spatial Graph Neural Networks for Fake News Detection on the UPFD Politifact Dataset"
+type: software
 
-Citation metadata is provided in:
+authors:
+  - family-names: "Cheraga"
+    given-names: "Rafik"
 
-`CITATION.cff`
+date-released: 2026-11-28
 
-The original UPFD dataset paper should also be cited when using the dataset.
+repository-code: "https://github.com/cheraga/spatial-gnn-fake-news-detection"
 
-If an associated research paper becomes publicly available, its bibliographic information can be added to this section.
+abstract: >
+  A research-oriented implementation and experimental study
+  of spatial graph neural networks for fake news detection
+  using the UPFD Politifact dataset. The repository documents
+  GCN and GraphSAGE architectures, graph-level classification,
+  validation experiments, and reproducibility considerations.
+
+keywords:
+  - Fake News Detection
+  - Graph Neural Networks
+  - GraphSAGE
+  - Graph Convolutional Networks
+  - Deep Learning
+  - Graph Classification
+  - UPFD
+  - Machine Learning
+
+license: MIT
 
 ---
 
 ## License
 
-The source code is distributed under the license specified in the `LICENSE` file.
+MIT License
 
-The dataset and third-party components remain subject to their respective licenses and terms.
+Copyright (c) 2026 Rafik Cheraga
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 
 ---
 
