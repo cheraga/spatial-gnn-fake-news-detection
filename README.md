@@ -28,7 +28,7 @@ Table of Contents
 - "License" (#license)
 - "Author" (#author)
 
----
+
 
 Abstract
 
@@ -225,6 +225,7 @@ These limitations are explicitly acknowledged to maintain scientific transparenc
 
 Repository Structure
 
+
 spatial-gnn-fake-news-detection/
 │
 ├── src/                    # Model and implementation
@@ -236,6 +237,9 @@ spatial-gnn-fake-news-detection/
 ├── CITATION.cff            # Citation metadata
 ├── LICENSE                 # MIT License
 └── README.md               # Project documentation
+
+
+
 
 Refer to the actual repository contents for the currently available implementation and experiment files.
 
