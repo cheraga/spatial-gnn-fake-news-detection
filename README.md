@@ -104,4 +104,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Citation
 
-See CITATION.cff.
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "Spatial Graph Neural Networks for Fake News Detection"
+authors:
+  - family-names: Cheraga
+    given-names: Rafik
+license: MIT
+type: software
