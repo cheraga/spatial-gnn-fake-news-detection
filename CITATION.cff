@@ -1,9 +1,10 @@
 
 cff-version: 1.2.0
-message: "If you use this software, please cite it."
-title: "Spatial Graph Neural Networks for Fake News Detection"
-authors:
-  - family-names: Cheraga
-    given-names: Rafik
-license: MIT
+message: "If you use this software, please cite this repository."
+title: "Spatial Graph Neural Networks for Fake News Detection on the UPFD Politifact Dataset"
 type: software
+authors:
+  - family-names: "Cheraga"
+    given-names: "Rafik"
+date-released: 2026-11-28
+repository-code: "https://github.com/cheraga/spatial-gnn-fake-news-detection"
