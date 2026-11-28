@@ -1,0 +1,45 @@
+{
+  "project": "spatial_gcn_fake_news_detection",
+  "dataset": {
+    "name": "UPFD",
+    "subset": "Politifact",
+    "num_graphs": 314,
+    "node_feature_dim": 310,
+    "train_graphs": 62,
+    "validation_graphs": 31,
+    "test_graphs": 221
+  },
+  "model": {
+    "architecture": "Spatial GCN",
+    "hidden_dim": 64,
+    "num_gcn_layers": 2,
+    "pooling": ["mean", "max"],
+    "dropout": 0.4
+  },
+  "training": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 100,
+    "early_stopping_patience": 15,
+    "loss": "BCEWithLogitsLoss",
+    "checkpoint_selection": "validation_loss"
+  },
+  "evaluation": {
+    "threshold_selection": "validation",
+    "random_seeds": [42, 123, 2025, 7, 21],
+    "metrics": [
+      "accuracy",
+      "precision",
+      "recall",
+      "f1",
+      "roc_auc",
+      "pr_auc"
+    ]
+  },
+  "reproducibility": {
+    "all_runs_retained": true,
+    "test_set_repeatedly_used_in_exploration": true,
+    "independent_external_test_set": false
+  }
+}
