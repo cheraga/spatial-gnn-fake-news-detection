@@ -1,119 +1,245 @@
-# Spatial Graph Neural Networks for Fake News Detection
+Spatial Graph Neural Networks for Fake News Detection
 
-## Overview
+A Reproducibility and Stability Study on the UPFD Politifact Dataset
 
-This repository accompanies a reproducibility and stability
-study of a spatial Graph Convolutional Network (GCN) on the
-Politifact subset of the UPFD dataset.
+""License: MIT" (https://img.shields.io/badge/License-MIT-yellow.svg)" (LICENSE)
+""Python" (https://img.shields.io/badge/Python-3.x-blue.svg)"
+""Research" (https://img.shields.io/badge/Type-Research%20Study-purple.svg)"
+""Dataset" (https://img.shields.io/badge/Dataset-UPFD%20Politifact-orange.svg)"
 
-The study evaluates how model performance changes across
-different random seeds and examines prediction behavior,
-class-sensitive metrics, and experimental limitations.
+---
 
-## Dataset
+Overview
 
-- Dataset: UPFD
-- Subset: Politifact
-- Number of news graphs: 314
-- Node feature dimension: 310
-- Training graphs: 62
-- Validation graphs: 31
-- Test graphs: 221
+This repository presents an experimental investigation of Spatial Graph Convolutional Networks (GCNs) for fake news detection using the UPFD Politifact dataset.
 
-The dataset is not redistributed in this repository.
-Users should obtain it through the official UPFD source
-and comply with its terms of use.
+The primary objective is to investigate model performance, experimental stability across random seeds, and the reproducibility of graph-based fake news detection under a fixed experimental protocol.
 
-## Model
+Rather than claiming a new state-of-the-art architecture, this work emphasizes transparent experimental reporting, evaluation limitations, and reproducibility.
 
-The spatial GCN consists of:
+Research Objectives
 
-- Two graph convolutional layers.
-- Hidden dimension: 64.
-- Graph-level mean pooling.
-- Graph-level max pooling.
-- Dropout: 0.4.
-- Binary classification output.
+The study focuses on:
 
-## Experimental Configuration
+- Evaluating a spatial graph neural network for fake news classification.
+- Investigating performance variability across multiple random seeds.
+- Examining the relationship between precision, recall, and F1-score.
+- Documenting dataset construction and experimental splits.
+- Reporting limitations that may affect the interpretation of test-set performance.
+- Supporting independent verification and reproducibility.
 
-- Optimizer: Adam
-- Learning rate: 0.001
-- Weight decay: 0.0001
-- Maximum epochs: 100
-- Early stopping patience: 15
-- Random seeds: 42, 123, 2025, 7, 21
-- Checkpoint selection: validation loss
-- Classification threshold: selected using validation data
+Dataset
 
-## Results
+The experiments use the UPFD Politifact dataset.
 
-Mean test performance across five runs:
+Property| Value
+Dataset| UPFD Politifact
+Total graphs| 314
+Training graphs| 62
+Validation graphs| 31
+Test graphs| 221
+Task| Binary classification
+Input representation| Graph-structured data
 
-| Metric | Mean | Standard deviation |
-|---|---:|---:|
-| Accuracy | 0.6262 | 0.1420 |
-| Precision | 0.6077 | 0.1224 |
-| Recall | 0.9416 | 0.0929 |
-| F1-score | 0.7277 | 0.0719 |
-| ROC-AUC | 0.6911 | 0.1524 |
-| PR-AUC | 0.6787 | 0.1543 |
+The reported experimental split is:
 
-An all-positive baseline obtains an F1-score of 0.6767.
-This comparison highlights the importance of examining
-prediction behavior and class-sensitive metrics.
+- Training: 62 graphs
+- Validation: 31 graphs
+- Testing: 221 graphs
 
-## Important Evaluation Note
+The split and graph identity mapping should be examined alongside the experiment configuration and accompanying documentation.
 
-The test set was used repeatedly during earlier exploratory
-stages of the project. Therefore, it must not be described
-as an untouched independent holdout set.
+Dataset note: The dataset is not redistributed in this repository unless explicitly permitted by its original license. Users should obtain it from the original source and comply with its terms of use.
 
-The reported results are presented as an exploratory
-reproducibility and stability analysis, not as evidence
-of state-of-the-art performance.
+Model and Experimental Protocol
 
-## Repository Structure
+The project investigates a Spatial Graph Convolutional Network (GCN).
 
-- `src/`: model and experiment code.
-- `configs/`: experiment configuration.
-- `results/`: original exported experiment results.
-- `checkpoints/`: frozen model checkpoint.
-- `notebooks/`: experiment notebook.
-- `docs/`: methodology, protocol, and limitations.
+The experimental protocol includes:
 
-## Reproducibility
+1. Graph-based feature representation.
+2. Spatial graph convolution.
+3. Binary classification.
+4. Validation-based model selection.
+5. Evaluation using multiple random seeds.
+6. Reporting of classification and ranking metrics.
 
-The original frozen experiment exports should be used when
-checking the reported results.
+The reported experiments use five random seeds:
 
-Any reconstructed implementation must be clearly identified
-as a reconstruction unless it has been verified against
-the original experiment code and outputs.
+"42, 123, 2025, 7, 21"
 
-## License
-MIT License
+The model-selection procedure uses validation performance rather than selecting the model based on the final test results.
 
-Copyright (c) 2026 Rafik Cheraga
+Experimental Results
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The following values represent the reported aggregate results across five random seeds.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Metric| Mean
+Accuracy| 62.62%
+Precision| 60.77%
+Recall| 94.16%
+F1-score| 72.77%
+ROC-AUC| 69.11%
+PR-AUC| 67.87%
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Interpretation
 
+The results indicate high recall, suggesting that the model identifies a substantial proportion of positive instances.
 
-## Citation
-license: MIT
+However, the relatively lower precision indicates that false-positive predictions remain an important limitation.
+
+The ROC-AUC and PR-AUC results suggest moderate discrimination performance rather than strong evidence of generalization superiority.
+
+These findings should be interpreted in the context of dataset size, class distribution, experimental variability, and evaluation limitations.
+
+Important: These aggregate values are reported experimental observations, not guarantees of performance on independent datasets.
+
+Reproducibility and Stability
+
+Five random seeds were used to investigate sensitivity to stochastic initialization and training variability.
+
+The repository documents the experimental setup and reported results to support independent inspection.
+
+A complete reproduction should preserve:
+
+- Dataset version and graph identity.
+- Training, validation, and test assignments.
+- Feature preprocessing.
+- Model architecture.
+- Training hyperparameters.
+- Random seed configuration.
+- Model-selection procedure.
+- Evaluation metrics.
+
+Reproduction results should be compared with the reported values rather than assumed to be identical.
+
+Evaluation Limitations and Research Transparency
+
+An important limitation concerns the historical use of the test set during exploratory experimentation.
+
+Although the final reported protocol distinguishes training, validation, and test partitions, previous repeated inspection of test results may introduce selection bias.
+
+Consequently:
+
+- The reported test performance should not be interpreted as an unbiased estimate from a completely untouched test set.
+- The results do not establish state-of-the-art performance.
+- Performance on additional independent datasets remains to be investigated.
+- Further external validation is necessary before making broad generalization claims.
+
+This limitation is explicitly disclosed to support transparent scientific interpretation.
+
+Repository Structure
+
+spatial-gnn-fake-news-detection/
+│
+├── src/
+│   └── Source code
+│
+├── configs/
+│   └── Experimental configurations
+│
+├── docs/
+│   └── Research documentation
+│
+├── results/
+│   └── Experimental results
+│
+├── requirements.txt
+├── CITATION.cff
+├── LICENSE
+└── README.md
+
+The structure above describes the intended organization. Refer to the actual repository contents for the currently available files.
+
+Installation
+
+Clone the repository:
+
+git clone https://github.com/cheraga/spatial-gnn-fake-news-detection.git
+
+cd spatial-gnn-fake-news-detection
+
+Create a virtual environment:
+
+python -m venv .venv
+
+Activate it.
+
+Linux/macOS:
+
+source .venv/bin/activate
+
+Windows:
+
+.venv\Scripts\activate
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+The dependency versions should be compatible with the PyTorch and PyTorch Geometric versions used by the implementation.
+
+Running the Experiments
+
+The source code and experiment configuration files are provided in the repository.
+
+Before running the experiments:
+
+1. Obtain the original UPFD Politifact dataset.
+2. Verify the dataset paths and preprocessing configuration.
+3. Check the installed dependency versions.
+4. Verify the experimental split.
+5. Use the documented random seed configuration.
+
+Consult the source files and configuration files for the actual execution commands and implementation details.
+
+Research Scope
+
+This project is an experimental study of spatial graph neural networks for fake news detection.
+
+Its contribution is centered on:
+
+- Experimental evaluation.
+- Multi-seed stability analysis.
+- Reproducibility documentation.
+- Transparent discussion of evaluation limitations.
+
+It does not claim a new graph neural network architecture or state-of-the-art performance.
+
+Citation
+
+If you use this repository in academic work, please cite the software using the metadata provided in "CITATION.cff".
+
+A permanent citation should be added once a citable research release or archival record becomes available.
+
+License
+
+This project is distributed under the MIT License.
+
+See the "LICENSE" (LICENSE) file for details.
+
+Copyright (c) 2026 Rafik Cheraga.
+
+Author
+
+Rafik Cheraga
+
+Master's Student in Networks and Telecommunications Engineering
+
+Research interests:
+
+- Graph Neural Networks
+- Fake News Detection
+- Machine Learning
+- Network Security
+- Artificial Intelligence
+
+GitHub: https://github.com/cheraga
+
+---
+
+Research Transparency Statement
+
+The objective of this repository is to provide a transparent experimental record that can be inspected, reproduced, and critically evaluated by other researchers.
+
+All reported findings should be interpreted within the documented experimental conditions and limitations.
