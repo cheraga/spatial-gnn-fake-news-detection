@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the accompanying research paper."
+title: "Spatial Graph Neural Networks for Fake News Detection on the UPFD Politifact Dataset"
+authors:
+  - family-names: "Cheraga"
+    given-names: "Rafik"
+type: software
+date-released: 2026-11-28
