@@ -1,0 +1,82 @@
+FINAL RESEARCH EXPERIMENT REPORT
+
+Project:
+Spatial Graph Neural Networks for Fake News Detection
+on the UPFD Politifact Dataset
+
+Dataset:
+UPFD Politifact
+
+Dataset size:
+314 graphs
+
+Node feature dimension:
+310
+
+Data split:
+Training: 62 graphs
+Validation: 31 graphs
+Test: 221 graphs
+
+Model:
+Spatial Graph Convolutional Network (GCN)
+
+Architecture:
+
+- Two GCN convolutional layers
+- Hidden dimension: 64
+- Global mean pooling
+- Global max pooling
+- Dropout: 0.4
+- Binary classification
+
+Training:
+Optimizer: Adam
+Learning rate: 0.001
+Weight decay: 0.0001
+Maximum epochs: 100
+Early stopping patience: 15
+Loss: BCEWithLogitsLoss
+
+Random seeds:
+42, 123, 2025, 7, 21
+
+RESULTS
+
+Accuracy: 0.626244 +/- 0.141998
+Precision: 0.607675 +/- 0.122431
+Recall: 0.941593 +/- 0.092941
+F1-score: 0.727699 +/- 0.071899
+ROC-AUC: 0.691052 +/- 0.152448
+PR-AUC: 0.678701 +/- 0.154281
+
+ALL-POSITIVE BASELINE
+
+Accuracy: 0.51131
+Precision: 0.51131
+Recall: 1.00000
+F1-score: 0.67665
+
+STABILITY OBSERVATIONS
+
+- All five runs were retained.
+- Performance varied across random seeds.
+- Several runs showed positive-class prediction bias.
+- Prediction behavior requires careful interpretation.
+- The all-positive baseline demonstrates the importance
+  of comparing class-sensitive metrics.
+
+EVALUATION LIMITATIONS
+
+The test set was used repeatedly during earlier exploratory
+stages. It must not be described as an untouched independent
+holdout set.
+
+The study is exploratory and does not claim state-of-the-art
+performance.
+
+Dataset fingerprint:
+d984088dd2736cddfd1baef68d28454ce25abdc6820654d051939c44ac016496
+
+Research freeze:
+COMPLETED
