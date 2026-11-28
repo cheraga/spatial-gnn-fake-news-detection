@@ -1,1 +1,45 @@
 
+{
+  "experiment": "Optimized GraphSAGE",
+  "dataset": "UPFD Politifact",
+  "evaluation_split": "validation",
+  "validation_graphs": 31,
+  "random_seeds": [7, 21, 42, 123, 2025],
+  "best_seed": 2025,
+  "architecture": {
+    "convolution": "GraphSAGE",
+    "layers": 2,
+    "hidden_dimension": 64,
+    "batch_normalization": true,
+    "activation": "ReLU",
+    "dropout": 0.35,
+    "pooling": ["global_mean", "global_max"],
+    "classifier": "MLP"
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "maximum_epochs": 100,
+    "early_stopping_patience": 15,
+    "batch_size": 16,
+    "gradient_clipping": 2.0,
+    "loss": "class-weighted binary cross-entropy"
+  },
+  "best_validation_metrics": {
+    "accuracy": 0.9355,
+    "precision": 0.9000,
+    "recall": 1.0000,
+    "f1_score": 0.9474,
+    "roc_auc": 0.9316,
+    "pr_auc": 0.9244,
+    "balanced_accuracy": 0.9231,
+    "threshold": 0.63
+  },
+  "confusion_matrix": [
+    [11, 2],
+    [0, 18]
+  ],
+  "evaluation_warning": "Validation results only. Not independent test performance."
+}
+
